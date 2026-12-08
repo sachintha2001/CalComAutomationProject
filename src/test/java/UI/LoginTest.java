@@ -28,14 +28,7 @@ public class LoginTest {
     public void setUp() {
         driver = getDriver();
         driver.manage().window().maximize();
-        driver.get("https://1d29-2a06-c701-78d7-6300-c04d-7aef-7ccf-d020.ngrok-free.app");
-        try {
-            Wait<WebDriver> wait = new WebDriverWait(driver, Duration.ofSeconds(5));
-            WebElement visitSiteButton = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//button[text()='Visit Site']")));
-            visitSiteButton.click();
-        } catch ( TimeoutException err) {
-            System.out.println("Ngrok warning page was not loaded");
-        }
+        driver.get("http://localhost:3000/auth/login");
         loginPage = new LoginPage(driver);
     }
 
